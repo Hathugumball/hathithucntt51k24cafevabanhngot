@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hà Thu Cafe - Cà phê & Bánh ngọt</title>
+    <style>
+        /* ===== Cài Đặt Chung ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #4a2c35;
+            background-color: #fff7f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== Nút Bấm Chung ===== */
+        .btn {
+            display: inline-block;
+            background-color: #c96b84;
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #ad526b;
+            transform: translateY(-1px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #8f3d54;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 76px;
+            height: 3px;
+            background-color: #f0b6c5;
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+
+        /* ===== Thanh Điều Hướng ===== */
+        .navbar {
+            background-color: #fce4ec;
+            color: #5c2d3d;
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f4c8d6;
+            box-shadow: 0 2px 8px rgba(180, 90, 120, 0.08);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #8f3d54;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #5c2d3d;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #c96b84;
+        }
+
+        .cart-btn {
+            background-color: #fffdfd;
+            color: #8f3d54;
+            border: 1px solid #eab6c5;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.25s ease;
+        }
+
+        .cart-btn:hover {
+            background-color: #ffeef3;
+        }
+
+        #cart-count {
+            background-color: #c96b84;
+            color: #fff;
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 12px;
+        }
+
+        /* ===== Banner ===== */
+        .banner {
+            background: linear-gradient(rgba(110, 48, 68, 0.52), rgba(110, 48, 68, 0.52)),
+                        url('https://placehold.co/1500x420/f8d7e0/5c2d3d?text=Ha+Thu+Cafe');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 96px 20px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 28px;
+            color: #fff5f8;
+        }
+
+        /* ===== Phần Thực Đơn ===== */
+        .menu-section {
+            padding: 64px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        .product-card {
+            background-color: #fffdfd;
+            border: 1px solid #f5dce3;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(185, 105, 130, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(185, 105, 130, 0.14);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 19px;
+            margin: 14px 16px 6px;
+            color: #7c3248;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #6d4c56;
+            margin: 0 16px 14px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: 700;
+            color: #b84a68;
+            margin: auto 16px 12px;
+            padding-top: 6px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 16px 16px;
+            width: 100%;
+        }
+
+        .add-to-cart,
+        .buy-now-btn {
+            width: 100%;
+            margin: 0;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.25s ease;
+        }
+
+        .add-to-cart {
+            background-color: #c96b84;
+            color: #fff;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ad526b;
+        }
+
+        .buy-now-btn {
+            background-color: #e38ca3;
+            color: #fff;
+        }
+
+        .buy-now-btn:hover {
+            background-color: #c96b84;
+        }
+
+        /* ===== Modal Giỏ Hàng ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(74, 34, 48, 0.45);
+            padding: 16px;
+        }
+
+        .modal-content {
+            background-color: #fffdfd;
+            border: 1px solid #f3d2dc;
+            margin: 5% auto;
+            padding: 26px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 82vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 18px;
+            top: 12px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #9b6b7a;
+        }
+
+        .close:hover {
+            color: #5c2d3d;
+        }
+
+        .modal-content h2 {
+            color: #8f3d54;
+            margin-bottom: 18px;
+            padding-right: 28px;
+            font-size: 22px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f7e4ea;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            margin: 18px 0;
+            font-size: 18px;
+            text-align: right;
+            color: #7c3248;
+        }
+
+        .btn-clear {
+            background-color: #f6dce3;
+            color: #8f3d54;
+            border: 1px solid #e7b8c6;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-clear:hover {
+            background-color: #ecc6d1;
+        }
+
+        /* ===== Phần Đặt Hàng Trực Tuyến (Căn Giữa & Chỉnh Kích Cỡ) ===== */
+        .order-section {
+            padding: 64px 0;
+            background-color: #fdeef2;
+        }
+
+        .order-form {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: #fffdfd;
+            border: 1px solid #f3d2dc;
+            padding: 28px 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(185, 105, 130, 0.08);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .form-group.full-width {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #7c3248;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ecc6d1;
+            background-color: #fffafb;
+            color: #4a2c35;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #c96b84;
+            box-shadow: 0 0 0 3px rgba(201, 107, 132, 0.14);
+        }
+
+        .form-group textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+
+        .order-form .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+        }
+
+        /* ===== Phần Về Chúng Tôi ===== */
+        .about-section {
+            padding: 64px 0;
+            background-color: #fffdfd;
+            text-align: center;
+        }
+
+        .about-section p {
+            max-width: 760px;
+            margin: 0 auto 12px;
+            font-size: 15px;
+            color: #5c3b45;
+        }
+
+        /* ===== Khung Chat Trôi ===== */
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #c96b84;
+            color: #fff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(173, 82, 107, 0.28);
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 999;
+        }
+
+        .chat-toggle:hover {
+            background-color: #ad526b;
+        }
+
+        .chat-box {
+            display: none;
+            position: fixed;
+            bottom: 74px;
+            right: 20px;
+            width: min(330px, calc(100vw - 32px));
+            height: 390px;
+            background-color: #fffdfd;
+            border: 1px solid #f2cfd9;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(140, 60, 88, 0.18);
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #f8d7e0;
+            color: #6e2b40;
+            padding: 13px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: #6e2b40;
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #fff9fb;
+        }
+
+        .message {
+            padding: 9px 12px;
+            border-radius: 10px;
+            max-width: 82%;
+            font-size: 13.5px;
+            word-wrap: break-word;
+        }
+
+        .message.admin {
+            background-color: #fce6ec;
+            color: #5c2d3d;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background-color: #c96b84;
+            color: #fff;
+            align-self: flex-end;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #f5dce3;
+            background-color: #fffdfd;
+            gap: 6px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ecc6d1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13.5px;
+        }
+
+        .chat-input button {
+            background-color: #c96b84;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ===== Responsive Đa Thiết Bị ===== */
+        @media (max-width: 768px) {
+            .banner {
+                padding: 72px 16px;
+            }
+
+            .banner h1 {
+                font-size: 30px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 28px;
+            }
+
+            .order-form {
+                padding: 20px 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                margin-bottom: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== Thanh Điều Hướng ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">HÀ THU CAFE</a>
+            <ul class="nav-links">
+                <li><a href="#trang-chu" class="active">Trang chủ</a></li>
+                <li><a href="#thuc-don">Thực đơn</a></li>
+                <li><a href="#ve-chung-toi">Về chúng tôi</a></li>
+                <li><a href="#dat-hang">Đặt hàng</a></li>
+                <li><button id="cart-btn" class="cart-btn">🛒 Giỏ hàng <span id="cart-count">0</span></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Phần Banner ===== -->
+    <section class="banner" id="trang-chu">
+        <div class="banner-content">
+            <h1>CÀ PHÊ & BÁNH NGỌT</h1>
+            <p>Hương vị tuyệt vời cho những khoảnh khắc thư giãn của bạn!</p>
+            <a href="#thuc-don" class="btn">Khám phá thực đơn</a>
+        </div>
+    </section>
+
+    <!-- ===== Phần Sản Phẩm / Thực Đơn ===== -->
+    <section class="menu-section" id="thuc-don">
+        <div class="container">
+            <h2 class="section-title">MÓN ĐƯỢC YÊU THÍCH</h2>
+            <div class="menu-grid">
+                <!-- Sản phẩm 1 -->
+                <div class="product-card">
+                    <img src="anh.png/caphesua.png">
+                    <h3>Cà phê sữa</h3>
+                    <p>Vị đậm đà, thơm ngon, đậm chất cà phê phin Việt Nam.</p>
+                    <div class="price">39.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Cà phê sữa" data-price="39000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Cà phê sữa" data-price="39000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 2 -->
+                <div class="product-card">
+                    <img src="anh.png/tradaocamsa.png">
+                    <h3>Trà đào cam sả</h3>
+                    <p>Thanh mát, thơm ngon, giải nhiệt mùa hè cực đã.</p>
+                    <div class="price">45.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Trà đào cam sả" data-price="45000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Trà đào cam sả" data-price="45000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 3 -->
+                <div class="product-card">
+                    <img src="anh.png/tiramisu.png">
+                    <h3>Bánh Tiramisu</h3>
+                    <p>Mềm mịn, bí quyết hương cacao ngọt ngào.</p>
+                    <div class="price">42.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Bánh Tiramisu" data-price="42000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Bánh Tiramisu" data-price="42000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 4 -->
+                <div class="product-card">
+                    <img src="anh.png/bacxiu.png">
+                    <h3>Bạc xỉu</h3>
+                    <p>Ngọt dịu, béo ngậy với lớp sữa nhiều vị .</p>
+                    <div class="price">39.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Bạc xỉu" data-price="39000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Bạc xỉu" data-price="39000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 5 -->
+                <div class="product-card">
+                    <img src="anh.png/traxoaikem.png">
+                    <h3>Trà xoài kem cheese</h3>
+                    <p>Lớp kem mịn màng kết hợp cùng vị xoài tươi mát cuốn hút.</p>
+                    <div class="price">42.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="trà xoài kem cheese " data-price="42000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="trà xoài kem cheese " data-price="42000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 6 -->
+                <div class="product-card">
+                    <img src="anh.png/mattralatter.png">
+                    <h3>Matcha Latte</h3>
+                    <p>Bột trà xanh thơm mát hòa quyện cùng sữa tươi béo ngậy.</p>
+                    <div class="price">48.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Matcha Latte" data-price="48000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Matcha Latte" data-price="48000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 7 -->
+                <div class="product-card">
+                    <img src="anh.png/tradau.png">
+                    <h3>Soda dâu </h3>
+                    <p>Vị dâu ngọt thanh, dịu nhẹ, mát lành sảng khoái.</p>
+                    <div class="price">45.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Soda dâu" data-price="45000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Soda dâu" data-price="45000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 8 -->
+                <div class="product-card">
+                    <img src="anh.png/krep.png">
+                    <h3>Bánh krep kem chuối </h3>
+                    <p>Vỏ ngàn lớp giòn rụm, ruột mềm xốp, thơm lừng hương chuối .</p>
+                    <div class="price">38.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Bánh krep chuối" data-price="38000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Bánh krep chuối" data-price="38000">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 9 -->
+                <div class="product-card">
+                    <img src="anh.png/banhchanh.png">
+                    <h3>Bánh Cheesecake chanh </h3>
+                    <p>Cốt phô mai mịn mượt kết hợp với vị chua ngọt chanh tươi.</p>
+                    <div class="price">46.000đ</div>
+                    <div class="card-actions">
+                        <button class="add-to-cart" data-name="Bánh Cheesecake chanh " data-price="46000">Thêm vào giỏ</button>
+                        <button class="buy-now-btn" data-name="Bánh Cheesecake chanh " data-price="46000">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Phần Giỏ Hàng ===== -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🛒 Giỏ Hàng Của Bạn</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <strong>Tổng cộng: <span id="total-price">0</span>đ</strong>
+            </div>
+            <button id="clear-cart" class="btn-clear">Xóa giỏ hàng</button>
+            <a href="#dat-hang" class="btn">Tiến hành đặt hàng</a>
+        </div>
+    </div>
+
+    <!-- ===== Phần Đặt Hàng ===== -->
+    <section class="order-section" id="dat-hang">
+        <div class="container">
+            <h2 class="section-title">ĐẶT HÀNG TRỰC TUYẾN</h2>
+            <form class="order-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Họ và tên:</label>
+                        <input type="text" placeholder="Nhập họ và tên..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại:</label>
+                        <input type="tel" placeholder="Nhập số điện thoại..." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Địa chỉ:</label>
+                        <input type="text" placeholder="Nhập địa chỉ giao hàng..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" placeholder="Nhập email...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tên món:</label>
+                        <input type="text" placeholder="Ví dụ: Cà phê sữa">
+                    </div>
+                    <div class="form-group">
+                        <label>Số lượng:</label>
+                        <input type="number" placeholder="Nhập số lượng..." min="1">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Ghi chú:</label>
+                    <textarea placeholder="Ghi chú thêm (ít đường, nhiều đá...)"></textarea>
+                </div>
+                <button type="submit" class="btn">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Về Chúng Tôi ===== -->
+    <section class="about-section" id="ve-chung-toi">
+        <div class="container">
+            <h2 class="section-title">VỀ CHÚNG TÔI</h2>
+            <p>Hà Thu Cafe tự hào mang đến những ly cà phê ngon chất lượng nhất cùng những chiếc bánh ngọt tinh xảo ngon miệng từ đôi bàn tay nghệ nhân được chuẩn bị tỉ mỉ mỗi ngày để mang lại trải nghiệm thư giãn trọn vẹn cho bạn.</p>
+            <p><strong>Địa chỉ:</strong> Bắc Ninh, Tỉnh Bắc Ninh</p>
+            <p><strong>Hotline:</strong> 036xxxxxxx</p>
+            <p><strong>Giờ mở cửa:</strong> 7:00 - 22:00 hàng ngày</p>
+        </div>
+    </section>
+
+    <!-- ===== Nút Chat Trôi ===== -->
+    <button id="chat-toggle" class="chat-toggle">💬 Chat với nhân viên</button>
+
+    <!-- ===== Khung Chat ===== -->
+    <div id="chat-box" class="chat-box">
+        <div class="chat-header">
+            <span>💬 Hỗ trợ khách hàng</span>
+            <button id="chat-close" class="chat-close">&times;</button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message admin">Xin chào! 😄 Cảm ơn bạn đã liên hệ với Hà Thu Cafe. Chúng tôi có thể giúp gì cho bạn hôm nay?</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-message" placeholder="Nhập tin nhắn của bạn...">
+            <button id="send-btn">Gửi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
